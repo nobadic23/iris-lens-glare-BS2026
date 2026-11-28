@@ -1,0 +1,6 @@
+open-iris==1.11.2
+opencv-python==4.7.0.68
+scikit-image
+scikit-learn
+pandas
+matplotlib
