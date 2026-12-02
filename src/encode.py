@@ -10,11 +10,13 @@ CACHE_DIR = Path("results/cache")
 EYE_SIDE = {"L": "left", "R": "right"}
 
 
-def encode_one(pipeline, path, eye):
+def encode_one(pipeline, path, eye, transform=None):
     img = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
     if img is None:
         print("NE MOGU UČITATI", path)
         return None
+    if transform is not None:
+        img = transform(img, path)
 
     out = pipeline.estimate(
         iris.IRImage(img_data=img, image_id=path, eye_side=EYE_SIDE[eye])
@@ -24,12 +26,12 @@ def encode_one(pipeline, path, eye):
     return out["iris_template"]
 
 
-def encode_all(rows, out_name):
+def encode_all(rows, out_name, transform=None):
     pipeline = iris.IRISPipeline()
     templates = {}
 
     for i, row in enumerate(rows.itertuples(), start=1):
-        templates[row.path] = encode_one(pipeline, row.path, row.eye)
+        templates[row.path] = encode_one(pipeline, row.path, row.eye, transform)
         if i % 50 == 0:
             print(f"{i}/{len(rows)} slika obrađeno")
 
