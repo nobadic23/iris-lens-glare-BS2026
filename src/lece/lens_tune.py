@@ -1,0 +1,54 @@
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import cv2
+import numpy as np
+import pandas as pd
+
+from encode import SPLIT_CSV
+from lens_geometry import get_geometry, FALLBACK
+from lens_gen import add_lens, lens_truth, KINDS
+from lens_lbp import N_CELLS, load_ref, cell_scores
+
+
+def tune():
+    ref = load_ref()
+    df = pd.read_csv(SPLIT_CSV)
+    val = df[df["split"] == "val"]
+    clean, lens = [], {k: [] for k in KINDS}   # lens[k] = ocjene ćelija koje leća prekriva
+    for i, row in enumerate(val.itertuples(), start=1):
+        p = row.path
+        geom = get_geometry(p)
+        if geom is FALLBACK:
+            continue
+        img = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
+        s, lab = cell_scores(img, geom, ref)
+        clean.append(s)
+        v = lab >= 0
+        cnt = np.maximum(np.bincount(lab[v], minlength=N_CELLS), 1)
+        for k in KINDS:
+            L = add_lens(img, p, k, geom)
+            s2, _ = cell_scores(L, geom, ref)
+            frac = np.bincount(lab[v], weights=lens_truth(img, L)[v], minlength=N_CELLS) / cnt
+            lens[k].append(s2[frac > 0.5])     # samo ćelije koje je leća stvarno promijenila
+        if i % 50 == 0:
+            print(f"{i}/{len(val)} slika obrađeno")
+
+    clean = np.concatenate(clean)
+    rows = []
+    for q in (90, 95, 99):
+        thr = np.percentile(clean, q)
+        row = {"prag": round(float(thr), 4), "FPR_ciste": round(100 - q, 1)}
+        for k in KINDS:
+            sc = np.concatenate(lens[k]) if lens[k] else np.array([])
+            row[f"TPR_{k}"] = round(float((sc > thr).mean()), 3) if len(sc) else np.nan
+        rows.append(row)
+    pd.set_option("display.width", 200)
+    print(pd.DataFrame(rows).to_string(index=False))
+
+
+if __name__ == "__main__":
+    tune()
