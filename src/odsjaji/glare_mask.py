@@ -1,7 +1,7 @@
 import iris
 from iris.io.dataclasses import NoiseMask
 
-# Maska odsjaja za sliku koja se trenutno obrađuje (postavlja se prije svakog pokretanja).
+# Maska odsjaja za sliku koja se trenutno obrađuje.
 CURRENT_MASK = None
 
 
@@ -23,6 +23,10 @@ def make_pipeline():
     """open-iris pipeline u kojem je korak za odsjaje zamijenjen našim."""
     with open(iris.IRISPipeline.DEFAULT_PIPELINE_CFG_PATH, encoding="utf-8") as f:
         config = f.read()
-    config = config.replace("class_name: iris.SpecularReflectionDetection",
-                            "class_name: glare_mask.ExternalGlareMask")
+
+    config = config.replace(
+        "class_name: iris.SpecularReflectionDetection",
+        f"class_name: {__name__}.ExternalGlareMask"
+    )
+
     return iris.IRISPipeline(config=config)
