@@ -12,7 +12,7 @@ from encode import SPLIT_CSV
 from lens_geometry import get_geometry, FALLBACK
 from lens_gen import add_lens, lens_truth, KINDS
 from lens_lbp import N_CELLS, load_ref, cell_scores
-
+from lens_lbp import N_CELLS, USE_CELLS, load_ref, cell_scores
 
 def tune():
     ref = load_ref()
@@ -26,14 +26,16 @@ def tune():
             continue
         img = cv2.imread(p, cv2.IMREAD_GRAYSCALE)
         s, lab = cell_scores(img, geom, ref)
-        clean.append(s)
+        clean.append(s[USE_CELLS])
         v = lab >= 0
         cnt = np.maximum(np.bincount(lab[v], minlength=N_CELLS), 1)
         for k in KINDS:
             L = add_lens(img, p, k, geom)
             s2, _ = cell_scores(L, geom, ref)
             frac = np.bincount(lab[v], weights=lens_truth(img, L)[v], minlength=N_CELLS) / cnt
-            lens[k].append(s2[frac > 0.5])     # samo ćelije koje je leća stvarno promijenila
+            keep = np.zeros(N_CELLS, bool)
+            keep[USE_CELLS] = True
+            lens[k].append(s2[(frac > 0.5) & keep])
         if i % 50 == 0:
             print(f"{i}/{len(val)} slika obrađeno")
 

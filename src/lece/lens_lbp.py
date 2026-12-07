@@ -11,9 +11,12 @@ from skimage.feature import local_binary_pattern
 from encode import CACHE_DIR
 
 N_SECT, N_RING = 16, 2          # ćelije: sektori x prstenovi
-P, R = 8, 1                     # LBP parametri
+P, R = 16, 2                  # LBP parametri
 N_BINS = P + 2                  # 'uniform' LBP daje P+2 vrijednosti
 N_CELLS = N_SECT * N_RING
+# ćelije kapaka (gore i dolje) isključujemo iz detekcije i podešavanja
+EYELID_SECT = {3, 4, 11, 12}
+USE_CELLS = np.array([c for c in range(N_CELLS) if c % N_SECT not in EYELID_SECT])
 REF_PKL = CACHE_DIR / "lbp_ref.pkl"
 
 
