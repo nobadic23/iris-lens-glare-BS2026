@@ -1,9 +1,20 @@
 """Zašto open-iris odbija slike u varijanti C (prvih 100 test slika, cos2)."""
 import sys
+# --- putanje ---
+from pathlib import Path as _P
+_src = _P(__file__).resolve()
+while _src.name != "src":
+    _src = _src.parent
+_dirs = [_src, _src / "odsjaj"] + [d for d in (_src / "lece").iterdir()
+                                   if d.is_dir() and d.name != "__pycache__"]
+for _d in _dirs:
+    if _d.exists():
+        sys.path.insert(0, str(_d))
+# --- kraj putanja ---
+
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import cv2
 import iris
@@ -11,8 +22,8 @@ import pandas as pd
 
 from odsjaji import glare_mask
 from encode import SPLIT_CSV, EYE_SIDE
-from lens_geometry import get_geometry
-from lens_gen import add_lens
+from lece.generator.lens_geometry import get_geometry
+from lece.generator.lens_gen import add_lens
 from lens_lbp import load_ref
 from lens import detect_lens_regions, THRESHOLD
 

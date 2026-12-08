@@ -10,7 +10,7 @@ import zlib
 import cv2
 import numpy as np
 
-from lens_geometry import get_geometry
+from lece.generator.lens_geometry import get_geometry
 
 PATTERN_SEED = 7            # isti uzorak leće za sve slike
 PH, PW = 64, 360            # uzorak u polarnim koordinatama: radijus x kut

@@ -4,8 +4,8 @@ from pathlib import Path
 import cv2
 import iris
 
-from lens_geometry import get_geometry, estimate_geometry, FALLBACK
-from lens_gen import add_lens, KINDS
+from lece.generator.lens_geometry import get_geometry, estimate_geometry, FALLBACK
+from lece.generator.lens_gen import add_lens, KINDS
 
 PATHS = ["data/CASIA-Iris-Interval/001/L/S1001L01.jpg",
          "data/CASIA-Iris-Interval/002/L/S1002L01.jpg"]

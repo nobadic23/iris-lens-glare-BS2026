@@ -1,16 +1,27 @@
 
 import sys
+# --- putanje ---
+from pathlib import Path as _P
+_src = _P(__file__).resolve()
+while _src.name != "src":
+    _src = _src.parent
+_dirs = [_src, _src / "odsjaj"] + [d for d in (_src / "lece").iterdir()
+                                   if d.is_dir() and d.name != "__pycache__"]
+for _d in _dirs:
+    if _d.exists():
+        sys.path.insert(0, str(_d))
+# --- kraj putanja ---
+
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import cv2
 import numpy as np
 import pandas as pd
 
 from encode import SPLIT_CSV
-from lens_geometry import get_geometry, FALLBACK
-from lens_gen import add_lens, lens_truth, KINDS
+from lece.generator.lens_geometry import get_geometry, FALLBACK
+from lece.generator.lens_gen import add_lens, lens_truth, KINDS
 from lens_lbp import N_CELLS, load_ref, cell_scores
 from lens_lbp import N_CELLS, USE_CELLS, load_ref, cell_scores
 

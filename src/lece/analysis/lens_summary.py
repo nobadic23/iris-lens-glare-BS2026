@@ -3,9 +3,20 @@ Sažetak svih varijanti s lećom + impostor analiza uz fiksni prag čistog susta
 
 """
 import sys
+# --- putanje ---
+from pathlib import Path as _P
+_src = _P(__file__).resolve()
+while _src.name != "src":
+    _src = _src.parent
+_dirs = [_src, _src / "odsjaj"] + [d for d in (_src / "lece").iterdir()
+                                   if d.is_dir() and d.name != "__pycache__"]
+for _d in _dirs:
+    if _d.exists():
+        sys.path.insert(0, str(_d))
+# --- kraj putanja ---
+
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 

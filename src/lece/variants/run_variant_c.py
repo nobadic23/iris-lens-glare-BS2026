@@ -4,19 +4,30 @@ Varijanta C: dodaj leću, pronađi je detektorom i izuzmi pronađeno područje i
 
 """
 import sys
+# --- putanje ---
+from pathlib import Path as _P
+_src = _P(__file__).resolve()
+while _src.name != "src":
+    _src = _src.parent
+_dirs = [_src, _src / "odsjaj"] + [d for d in (_src / "lece").iterdir()
+                                   if d.is_dir() and d.name != "__pycache__"]
+for _d in _dirs:
+    if _d.exists():
+        sys.path.insert(0, str(_d))
+# --- kraj putanja ---
+
 import pickle
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 
 from odsjaji import glare_mask
 from encode import encode_one, SPLIT_CSV, CACHE_DIR
-from lens_geometry import get_geometry
-from lens_gen import add_lens
-from lens_lbp import load_ref
-from lens import detect_lens_regions, THRESHOLD
+from lece.generator.lens_geometry import get_geometry
+from lece.generator.lens_gen import add_lens
+from lece.detector import load_ref
+from lece.detector import detect_lens_regions, THRESHOLD
 
 KINDS = ["none", "cos1", "cos2", "cos3"]
 REF = load_ref()
