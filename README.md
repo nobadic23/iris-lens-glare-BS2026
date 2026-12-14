@@ -29,6 +29,7 @@ iris-lens-glare-BS2026/
 │       ├── variants/        varijante sustava
 │       ├── analysis/        objedinjavanje i analiza rezultata
 │       └── figures/         grafički prikazi
+├── demo.py                  kratka demonstracija na jednom paru slika
 ├── run_all.py               pokretanje svih eksperimenata redom
 ├── results/                 rezultati (CSV) i grafovi (results/figures)
 │   └── cache/               međurezultati (iris kodovi, udaljenosti) – nije na GitHubu
@@ -89,7 +90,28 @@ ovom repozitoriju.
 
 ---
 
-## 3. Pokretanje eksperimenata
+## 3. Demonstracija
+
+Kratka demonstracija na jednom paru slika istog oka (traje oko pola minute):
+
+```powershell
+python demo.py
+python demo.py --odsjaj 20 --leca cos3     # druga veličina odsjaja i druga leća
+```
+
+Skripta upisanu sliku uspoređuje s novom snimkom istog oka, i to:
+
+1. bez degradacija (osnovni sustav),
+2. s odsjajem: varijanta A (segmentacijska mreža odsjaj označi kao zjenicu, kodiranje ne uspije) i
+   varijanta BM (odsjaj se pronađe top-hat transformacijom, popuni i izuzme iz usporedbe),
+3. s kozmetičkom lećom: varijante A, C (maskiranje područja koja pronađe LBP detektor) i
+   D (klasifikator prepozna leću i snimka se odbije).
+
+Rezultati se ispisuju u terminalu, a slika sa svim koracima sprema se u `results/demo.png`.
+Za dio s lećama koriste se naučeni klasifikator i LBP referenca iz `results/models/`, koje sprema
+`lens_classify.py`.
+
+## 4. Pokretanje eksperimenata
 
 Sve naredbe pokreću se **iz korijena repozitorija**, uz aktivirano okruženje. Međurezultati se spremaju u
 `results/cache/`, pa se pojedini koraci mogu ponavljati bez ponovnog pokretanja prethodnih.
@@ -145,12 +167,12 @@ python src/odsjaji/show_masks.py    # maske segmentacije za te primjere
 
 | Korak | Naredba |
 |---|---|
-| geometrija zjenice i šarenice | `python src/lece/generator/lens_geometry.py` |
+| geometrija zjenice i šarenice | `python src/lece/generator/lens_geometry.py all` |
 | pregled sintetičkih leća | `python src/lece/generator/lens_preview.py` |
 | referentni LBP histogrami (train) | `python src/lece/detector/lens_fit.py` |
 | prag detekcije (val) | `python src/lece/detector/lens_tune.py` |
 | značajke za klasifikaciju | `python src/lece/classifier/lens_features.py` |
-| učenje i odabir klasifikatora | `python src/lece/classifier/lens_classify.py` |
+| učenje i odabir klasifikatora (sprema model u `results/models/`) | `python src/lece/classifier/lens_classify.py` |
 | varijanta A s lećama | `python src/lece/variants/run_variant_a_lens.py` |
 | varijanta C (maskiranje) | `python src/lece/variants/run_variant_c.py` |
 | objedinjeni rezultati A i C | `python src/lece/analysis/lens_summary.py` |
@@ -160,7 +182,7 @@ python src/odsjaji/show_masks.py    # maske segmentacije za te primjere
 
 ---
 
-## 4. Rezultati
+## 5. Rezultati
 
 Gotovi rezultati nalaze se u mapi `results/`:
 
@@ -169,10 +191,11 @@ Gotovi rezultati nalaze se u mapi `results/`:
 - `results/variant_d.csv` – varijanta D za odsjaje
 - `results/lens_summary.csv`, `results/variant_d_lens.csv` – rezultati za kontaktne leće
 - `results/lens_confusion.csv`, `results/lens_cls_pred.csv` – klasifikacija leća
+- `results/models/` – naučeni klasifikator leća i LBP referenca (koristi ih `demo.py`)
 
 ---
 
-## 5. Doprinos članica tima
+## 6. Doprinos članica tima
 
 - **Nina Obadić** – sintetički odsjaji, otkrivanje i uklanjanje odsjaja, varijante A, B, M, BM i D za odsjaje,
   zajedničke skripte za podjelu podataka, kodiranje i evaluaciju

@@ -72,3 +72,13 @@ if __name__ == "__main__":
     pd.DataFrame({"path": pte, "kind": yte, "pred": pred}).to_csv("results/lens_cls_pred.csv", index=False)
     cm.to_csv("results/lens_confusion.csv")
     print("\nSpremljeno: results/lens_cls_pred.csv, results/lens_confusion.csv")
+
+    # spremi model i LBP referencu za demo.py (results/models/ ide na GitHub)
+    import shutil
+    import joblib
+    from lens_lbp import REF_PKL
+    models = Path("results/models")
+    models.mkdir(parents=True, exist_ok=True)
+    joblib.dump(best, models / "lens_classifier.joblib", compress=3)
+    shutil.copy(REF_PKL, models / "lbp_ref.pkl")
+    print(f"Spremljeno: {models / 'lens_classifier.joblib'} i {models / 'lbp_ref.pkl'}")

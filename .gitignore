@@ -228,3 +228,4 @@ data/*
 results/cache/
 
 results/masks/
+results/demo.png

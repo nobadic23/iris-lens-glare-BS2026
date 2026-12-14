@@ -40,7 +40,7 @@ ODSJAJI = [
 ]
 
 LECE = [
-    ("Geometrija zjenice i šarenice", ["src/lece/generator/lens_geometry.py"]),
+    ("Geometrija zjenice i šarenice", ["src/lece/generator/lens_geometry.py", "all"]),
     ("Pregled sintetičkih leća", ["src/lece/generator/lens_preview.py"]),
     ("Referentni LBP histogrami (train)", ["src/lece/detector/lens_fit.py"]),
     ("Prag detekcije (val)", ["src/lece/detector/lens_tune.py"]),
