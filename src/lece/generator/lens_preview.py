@@ -1,5 +1,7 @@
 """Pregled sintetičkih leća: results/lens_preview.png"""
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # src/ (za import lece.*)
 
 import cv2
 import iris

@@ -10,12 +10,16 @@ from encode import encode_all, SPLIT_CSV
 from glare import add_glare
 
 # Svaki pokus: (radius, broj mrlja)
-# Već napravljeno: (10, 2), (20, 2), (30, 2)
 EXPERIMENTS = [
-    (15, 2),  # nova veličina mrlje
-    (25, 2),  # nova veličina mrlje
-    (20, 1),  # jedna mrlja
-    (20, 3),  # tri mrlje
+    # veličina mrlje (dvije mrlje)
+    (10, 2),
+    (15, 2),
+    (20, 2),
+    (25, 2),
+    (30, 2),
+    # broj mrlja (polumjer 20 px)
+    (20, 1),
+    (20, 3),
 ]
 
 

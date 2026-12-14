@@ -26,8 +26,8 @@ from odsjaji import glare_mask
 from encode import encode_one, SPLIT_CSV, CACHE_DIR
 from lece.generator.lens_geometry import get_geometry
 from lece.generator.lens_gen import add_lens
-from lece.detector import load_ref
-from lece.detector import detect_lens_regions, THRESHOLD
+from lece.detector.lens_lbp import load_ref
+from lece.detector.lens import detect_lens_regions, THRESHOLD
 
 KINDS = ["none", "cos1", "cos2", "cos3"]
 REF = load_ref()

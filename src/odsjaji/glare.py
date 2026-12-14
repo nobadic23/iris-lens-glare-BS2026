@@ -18,11 +18,9 @@ def add_glare(img, path, n_spots=2, radius=20):
     out = img.astype(np.float32)
 
     for _ in range(n_spots):
-        # mrlje stavljamo u središnji dio slike, gdje su zjenica i šarenica
         cx = rng.integers(int(w * 0.3), int(w * 0.7))
         cy = rng.integers(int(h * 0.3), int(h * 0.7))
         d = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
-        # unutar radiusa = 255, zatim mekani prijelaz na širini od pola radiusa
         spot = 255 * np.clip(1 - (d - radius) / (radius * 0.5), 0, 1)
         out = np.maximum(out, spot)
 
@@ -30,7 +28,6 @@ def add_glare(img, path, n_spots=2, radius=20):
 
 
 if __name__ == "__main__":
-    # Pregled: original i tri jačine odsjaja jedna do druge
     paths = [
         "data/CASIA-Iris-Interval/001/L/S1001L01.jpg",
         "data/CASIA-Iris-Interval/002/L/S1002L01.jpg",

@@ -21,8 +21,8 @@ import pandas as pd
 
 from encode import SPLIT_CSV
 from lece.generator.lens_geometry import get_geometry, FALLBACK
-from lece.detector import add_lens
-from lece.detector import load_ref
+from lece.generator.lens_gen import add_lens
+from lece.detector.lens_lbp import load_ref
 from lece.detector.lens import detect_lens_regions, THRESHOLD
 
 KINDS = ["cos1", "cos2", "cos3"]

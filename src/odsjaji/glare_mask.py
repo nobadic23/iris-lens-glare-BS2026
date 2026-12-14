@@ -6,11 +6,6 @@ CURRENT_MASK = None
 
 
 class ExternalGlareMask(iris.SpecularReflectionDetection):
-    """
-    Zamjena za open-iris korak koji traži odsjaje.
-    Kao i original izuzima piksele svjetlije od 254, ali uz njih izuzima
-    i područje koje je pronašla naša funkcija detect_glare.
-    """
 
     def run(self, ir_image):
         mask = super().run(ir_image).mask
@@ -20,7 +15,6 @@ class ExternalGlareMask(iris.SpecularReflectionDetection):
 
 
 def make_pipeline():
-    """open-iris pipeline u kojem je korak za odsjaje zamijenjen našim."""
     with open(iris.IRISPipeline.DEFAULT_PIPELINE_CFG_PATH, encoding="utf-8") as f:
         config = f.read()
 
