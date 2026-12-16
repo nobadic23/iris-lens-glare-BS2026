@@ -66,6 +66,6 @@ def load_ref():
 
 
 def cell_scores(img, geom, ref):
-    """χ² udaljenost svake ćelije od referentnog histograma + oznake ćelija."""
+    """Vraca udaljenost svake ćelije od referentnog histograma + oznake ćelija."""
     H, lab = cell_hists(img, geom)
     return chi2(H, ref), lab
