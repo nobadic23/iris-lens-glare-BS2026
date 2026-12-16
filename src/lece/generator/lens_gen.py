@@ -24,9 +24,10 @@ def _norm(x):
 
 def make_pattern():
     """
-    Otisnuti uzorak u polarnim koordinatama (redak = udaljenost od zjenice prema rubu,
-    stupac = kut): radijalne niti + sitne točke, što podsjeća na slike u Yadav i sur. (2014).
-    Vrijednosti 25-175, tj. 'tinta' tamnija od svijetle šarenice.
+    Stvaramo teksturu koja će predstavljati otisnuti uzorak kozmetičke leće
+    - Najprije generiramo matricu slučajnih vrijednosti dimenzija 64 × 360. 
+    - Zatim dodajemo radikalne niti i sitne točke kako bismo stvorili efekt otisnutog uzorka.
+    - Na kraju kombiniramo te elemente i normaliziramo rezultat kako bismo dobili konačnu teksturu leće.
     """
     rng = np.random.default_rng(PATTERN_SEED)
     fibres = _norm(cv2.GaussianBlur(rng.random((PH, PW)).astype(np.float32),
